@@ -3,7 +3,7 @@ using namespace std;
 #include<algorithm>
 #include<vector>
 #include<functional>
-#incl
+
 
 vector<long long int> fun(vector<long long int> &v){
      vector<long long int>ve;

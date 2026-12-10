@@ -8,6 +8,7 @@ int main(){
     vector<long long int>prev(m+2);
     vector<long long int>curr(m+2);
     
+    long long int ans;
     
     
 }

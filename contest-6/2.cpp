@@ -19,7 +19,7 @@ int main(){
         long long int ans=0;
         long long int pos=0;
 
-        
+                
         while (pos + k <= n) {
             long long int chunk_sum = 0;
             for (long long int j = pos; j < pos + k; j++) {

@@ -1,6 +1,5 @@
 #include<iostream>
 #include<vector>
-#include<set>
 
 using namespace std;
 
@@ -12,23 +11,24 @@ int main(){
         t--;
         int n,k;
         cin>>n>>k;
-        vector<set<int>>s(k);
         vector<int>v(n);
         for(int i=0;i<n;i++)cin>>v[i];
-
-        for(int i=0;i<n;i++){
-            //int idx=0;
-            for(int idx=0;idx<k;idx++){
-                if(i-idx>=0 && i+k-1-idx<n){
-                    s[idx].insert(v[i]);
-                }
+        
+        vector<int>nxt(n);
+        nxt[n-1] = n;
+        for(int i=n-2;i>=0;i--){
+            if(v[i]==v[i+1]){
+                nxt[i]=nxt[i+1];
+            }
+            else{
+                nxt[i] = i+1;
             }
         }
         int ans=0;
-        for(int i=0;i<k;i++){
-            if(!s[i].empty() && s[i].size()==1)ans++;
+        for(int i=0;i<n;i++){
+            if(nxt[i]>i+n-k)ans++;
         }
         cout<<ans<<'\n';
-        
+
     }
 }
